@@ -2,7 +2,8 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
+use App\Models\Project;
+use App\Models\User;
 use Illuminate\Database\Seeder;
 
 class ProjectSeeder extends Seeder
@@ -12,6 +13,21 @@ class ProjectSeeder extends Seeder
      */
     public function run(): void
     {
-        //
+        Project::factory(10)->create()->each(function (Project $project) {
+            $owner = User::findOrFail($project->created_by);
+
+            $project->users()->attach($owner->id, ['role' => 'owner']);
+
+            $members = User::whereKeyNot($owner->id)
+                ->inRandomOrder()
+                ->limit(3)
+                ->get();
+
+            foreach ($members as $member) {
+                $project->users()->attach($member->id, [
+                    'role' => fake()->randomElement(['admin', 'member']),
+                ]);
+            }
+        });
     }
 }

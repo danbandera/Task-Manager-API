@@ -3,6 +3,8 @@
 namespace Database\Factories;
 
 use App\Models\Comment;
+use App\Models\Task;
+use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
@@ -18,8 +20,8 @@ class CommentFactory extends Factory
     public function definition(): array
     {
         return [
-            'task_id' => fake()->numberBetween(1, 10),
-            'user_id' => fake()->numberBetween(1, 10),
+            'task_id' => Task::query()->inRandomOrder()->value('id'),
+            'user_id' => User::query()->inRandomOrder()->value('id'),
             'body' => fake()->text(),
         ];
     }

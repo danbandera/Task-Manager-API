@@ -30,8 +30,11 @@ class User extends Authenticatable
         ];
     }
 
-    public function posts(){
-        return $this->belongsToMany(Project::class);
+    public function projects()
+    {
+        return $this->belongsToMany(Project::class)
+            ->withPivot('role')
+            ->withTimestamps();
     }
 
     public function tasks()

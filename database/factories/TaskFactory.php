@@ -2,7 +2,9 @@
 
 namespace Database\Factories;
 
+use App\Models\Project;
 use App\Models\Task;
+use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
@@ -18,12 +20,12 @@ class TaskFactory extends Factory
     public function definition(): array
     {
         return [
-            'project_id' => fake()->numberBetween(1, 10),
-            'created_by' => fake()->numberBetween(1, 10),
-            'assigned_to' => fake()->numberBetween(1, 10),
+            'project_id' => Project::query()->inRandomOrder()->value('id'),
+            'created_by' => User::query()->inRandomOrder()->value('id'),
+            'assigned_to' => User::query()->inRandomOrder()->value('id'),
             'title' => fake()->name(),
             'description' => fake()->text(),
-            'status' => fake()->randomElement(['pending', 'in progress', 'completed']),
+            'status' => fake()->randomElement(['pending', 'in_progress', 'completed']),
             'priority' => fake()->randomElement(['low', 'medium', 'high', 'urgent']),
             'due_at' => fake()->dateTimeBetween('-1 year', 'now')->format('Y-m-d H:i:s'),
         ];
