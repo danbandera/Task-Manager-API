@@ -1,5 +1,6 @@
 <?php
 
+use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
@@ -14,15 +15,14 @@ return new class extends Migration
         Schema::create('tasks', function (Blueprint $table) {
             $table->id();
             $table->foreignId('project_id')->constrained('projects')->cascadeOnDelete();
-            $table->foreignId('created_by')->constrained('users')->cascadeOnDelete();
-            $table->foreignId('assigned_to')->constrained('users')->cascadeOnDelete()->nullable();
+            $table->foreignId('created_by')->constrained('users')->restrictOnDelete();
+            $table->foreignId('assigned_to')->nullable()->constrained('users')->nullOnDelete();
             $table->string('title');
-            $table->text('description');
-            // $table->string('status');
+            $table->text('description')->nullable();
             $table->enum('status', ['pending', 'in_progress', 'completed']);
-            // $table->string('priority');
             $table->enum('priority', ['low', 'medium', 'high', 'urgent']);
-            $table->datetime('due_at');
+            $table->datetime('due_at')->nullable();
+            $table->softDeletes();
             $table->timestamps();
         });
     }

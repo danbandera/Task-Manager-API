@@ -17,6 +17,7 @@ return new class extends Migration
             $table->foreignId('user_id')->constrained('users')->cascadeOnDelete();
             $table->enum('role', ['owner', 'admin', 'member']);
             $table->timestamps();
+            $table->unique(['project_id', 'user_id']);
         });
     }
 

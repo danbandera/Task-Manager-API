@@ -19,8 +19,11 @@ class TaskFactory extends Factory
      */
     public function definition(): array
     {
+        // get project ramdomly
+        $project = Project::query()->inRandomOrder()->first();
+
         return [
-            'project_id' => Project::query()->inRandomOrder()->value('id'),
+            'project_id' => $project->id,
             'created_by' => User::query()->inRandomOrder()->value('id'),
             'assigned_to' => User::query()->inRandomOrder()->value('id'),
             'title' => fake()->name(),
